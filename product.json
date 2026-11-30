@@ -1,26 +1,22 @@
 {
-  "name": "Email bulk avatar check",
+  "name": "Email Avatar Check API",
   "brand": "EmailCheckPro",
   "repository": "emailcheckpro/email-bulk-avatar-api",
-  "description": "Upload a whole file of addresses and download the avatars when the task finishes.",
+  "description": "Upload a whole file of Gmail, Yandex or Mail.ru addresses: find out which have a public avatar and get each avatar URL.",
   "official_site": "https://emailcheckpro.com",
-  "landing_page": "https://emailcheckpro.com/products/email_avatar_batch",
   "canonical_docs": "https://emailcheckpro.com/api-docs",
-  "base_url": "https://emailcheckpro.com",
+  "base_url": "https://api.emailcheckpro.com",
   "auth": {
     "type": "api_key",
-    "header": "X-API-Key"
+    "header": "X-API-Key",
+    "env": "EMAILCHECKPRO_API_KEY"
   },
-  "mode": "async-bulk",
-  "product": "email_avatar_batch",
-  "identifier_kind": "email",
-  "requires_country": false,
   "endpoints": {
-    "submit": {
+    "bulk_submit": {
       "method": "POST",
       "path": "/api/v1/bulk-tasks"
     },
-    "status": {
+    "bulk_status": {
       "method": "GET",
       "path": "/api/v1/bulk-tasks/{id}"
     },
@@ -29,44 +25,27 @@
       "path": "/api/v1/balance"
     }
   },
-  "limits": {
-    "min_items": 1000,
-    "max_items": 500000,
-    "poll_interval_seconds": 30,
-    "file_formats": [
-      "txt",
-      "csv"
-    ]
-  },
-  "result_fields": [
+  "products": [
     {
-      "name": "identifier",
-      "example": "alex.kim@example.com",
-      "description": "Submitted identifier, used to join the result to the input. Phone identifiers include their country code."
-    },
-    {
-      "name": "activated",
-      "example": "true",
-      "description": "The determined positive/negative signal for this product; interpret it in the product context."
-    },
-    {
-      "name": "avatar",
-      "example": "true",
-      "description": "Whether an avatar is available."
-    },
-    {
-      "name": "avatar_url",
-      "example": "https://lh3.googleusercontent.com/a/example",
-      "description": "Public avatar URL when available; an empty value does not reveal a private image."
+      "code": "email_avatar_batch",
+      "name": "Email Bulk Avatar Check",
+      "mode": "bulk",
+      "input": "email",
+      "landing_page": "https://emailcheckpro.com/products/email_avatar_batch",
+      "fields": [
+        "identifier",
+        "avatar",
+        "avatar_url"
+      ],
+      "bulk": {
+        "min_items": 1,
+        "max_items": 500000,
+        "min_billable": 500,
+        "country_required": false
+      }
     }
   ],
-  "statuses": [
-    "processing",
-    "success",
-    "failed"
-  ],
   "pricing_url": "https://emailcheckpro.com/pricing",
-  "maintainer": "EmailCheckPro",
   "license": "MIT",
-  "last_reviewed": "2026-10-30"
+  "last_reviewed": "2026-11-30"
 }
