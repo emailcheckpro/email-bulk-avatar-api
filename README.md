@@ -8,11 +8,13 @@ Upload a whole file of Gmail, Yandex or Mail.ru addresses: find out which have a
 - **Get an API key:** https://emailcheckpro.com/register?utm_source=github&utm_medium=referral&utm_campaign=emailcheckpro_email-bulk-avatar-api
 - **Pricing:** https://emailcheckpro.com/pricing
 
+Each file can contain 1–500,000 addresses. A task with any billable results has a minimum charge of 500 entries. The sample addresses illustrate the format. Use authorized Gmail, Yandex or Mail.ru addresses.
+
 ## Products in this repository
 
 | Product | Code | How it runs | Input | Product page |
 |---|---|---|---|---|
-| Email Bulk Avatar Check | `email_avatar_batch` | Bulk file task | email address | https://emailcheckpro.com/products/email_avatar_batch |
+| Email Bulk Avatar Check | `email_avatar_batch` | Bulk file task | email address | https://emailcheckpro.com/products/email_avatar |
 
 ## Email Bulk Avatar Check (`email_avatar_batch`)
 
@@ -89,9 +91,9 @@ curl "https://api.emailcheckpro.com/api/v1/bulk-tasks/TASK_ID" \
 
 | Column | Example | Description |
 |---|---|---|
-| `identifier` | alex.kim@gmail.com | The submitted address, in lower case. |
+| `identifier` | alex.kim@example.com | The submitted address, in lower case. |
 | `avatar` | true | Whether the address has a public avatar: true or false. |
-| `avatar_url` | https://lh3.googleusercontent.com/a/example | The avatar URL; empty when there is no avatar. |
+| `avatar_url` | https://cdn.example.com/avatar.jpg | The avatar URL; empty when there is no avatar. |
 
 ## Limits, timeouts and errors
 
@@ -153,4 +155,4 @@ Process only identifiers you are authorized to check and follow applicable priva
 
 ---
 
-*Last reviewed: 2026-11-30 · Maintained by EmailCheckPro.*
+*Last reviewed: 2026-12-14 · Maintained by EmailCheckPro.*
